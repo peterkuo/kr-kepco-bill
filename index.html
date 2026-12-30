@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko" data-region="KR">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="author" content="TaiOne">
-  <meta name="theme-color" content="#f5f3ec">
-  <meta name="description" content="kr-kepco-bill — a simple offline counter for phones, tablets and desktops.">
+  <meta name="theme-color" content="#f4f5f2">
+  <meta name="description" content="한국전력(KEPCO) 2026 주택용 저압·고압 3단계 누진 전기요금 계산기: 하계(7~8월) 확대 구간, 1,000kWh 슈퍼유저, 기후환경요금(9원), 연료비조정요금(+5원), 부가가치세 10% 및 전력산업기반기금 2.7% 오프라인 정밀 계산.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="kr-kepco-bill">
-  <meta property="og:description" content="kr-kepco-bill — a simple offline counter for phones, tablets and desktops.">
-  <title>kr-kepco-bill</title>
+  <meta property="og:title" content="한전(KEPCO) 주택용 전기요금 계산기 (KR 2026)">
+  <meta property="og:description" content="한국전력 2026 주택용 저압·고압 3단계 누진요금, 하계 확대 구간, 부가세 10% 및 전력기금 2.7%를 100% 오프라인으로 정밀 계산합니다.">
+  <title>한전(KEPCO) 주택용 전기요금 계산기</title>
   <!-- web:head -->
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icons/app-192.png">
@@ -17,6 +17,9 @@
   <link rel="stylesheet" href="./style.css">
   <script defer src="./version.js"></script>
   <script defer src="./locales.js"></script>
+  <script defer src="./calc-kit.js"></script>
+  <script defer src="./calc-descriptor.js"></script>
+  <script defer src="./calc.js"></script>
   <script defer src="./app.js"></script>
   <script defer src="./site.js"></script>
   <script defer src="./download.js"></script>
@@ -24,59 +27,288 @@
   <!-- /web:head -->
 </head>
 <body>
-  <main>
-    <header>
-      <strong dir="ltr">kr-kepco-bill</strong>
-      <small id="version" dir="ltr"></small>
-      <button id="help" aria-label="Help" aria-haspopup="dialog">?</button>
-    </header>
-    <output id="value" dir="ltr">0</output>
-    <section dir="ltr">
-      <button id="subtract" aria-label="−1">−</button>
-      <button id="add" aria-label="+1">+</button>
-    </section>
-    <button id="reset" data-text="clear">Clear</button>
-  </main>
-  <dialog aria-labelledby="guide">
-    <form method="dialog">
-      <h2 id="guide" data-text="help">Help</h2>
-      <button id="close" aria-label="Close">×</button>
-    </form>
-    <div class="lang-row">
-      <label for="language" data-text="language">Language</label>
-      <select id="language" aria-label="Language"></select>
-    </div>
-    <button id="share" type="button" data-text="share">Share</button>
-    <!-- web:install -->
-    <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
-    <p data-text="browserUpdates"></p>
-    <span id="updateStatus" role="status"></span>
-    <a id="offline" href="./offline.html" download="kr-kepco-bill.html">
-      <span data-text="download">Download offline HTML</span> <small dir="ltr">Ctrl+S · ⌘S</small>
-    </a>
-    <p data-text="downloadHelp"></p>
-    <details id="versions">
-      <summary data-text="pastTitle">Version history</summary>
-      <div class="current-version"><span data-text="pastCurrent">Current version</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
-      <p data-text="pastHint"></p>
-      <p id="versionNotice" role="status" hidden></p>
-      <ul id="pastVersions"></ul>
-      <button id="allVersions" type="button" data-text="pastAll" hidden>Show all versions</button>
-    </details>
-    <h3>iPhone / iPad</h3>
-    <p data-text="installApple"></p>
-    <h3>Android</h3>
-    <p data-text="installAndroid"></p>
-    <!-- /web:install -->
-    <footer>
-      <p data-text="author"></p>
-      <div class="footer-links">
-        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">More apps by TaiOne ↗</a>
-        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=kr-kepco-bill&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
-        <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
+  <main data-region="KR">
+    <header class="topbar">
+      <div class="brand">
+        <div class="title-row">
+          <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4.5 13.5H11L10 22l9.5-12H13L13 2Z"/></svg>
+          <strong id="appTitle" data-text="appTitle">한전(KEPCO) 주택용 전기요금 계산기</strong>
+          <span class="region-pill" dir="ltr" data-text="regionBadge">KR · 한전 2026</span>
+        </div>
+        <span class="ver-wrap" dir="ltr">
+          <small id="version"></small>
+          <small class="beta-tag">· Beta</small>
+          <small class="byline">by TaiOne</small>
+        </span>
       </div>
-    </footer>
+      <div class="top-actions">
+        <button id="langToggleBtn" type="button" class="icon-btn lang-btn" data-text="langSwitchLabel" aria-label="Switch interface language to English">EN</button>
+        <button id="undoStepBtn" type="button" class="icon-btn" aria-label="이전 단계 실행 취소" disabled>↶</button>
+        <button id="redoStepBtn" type="button" class="icon-btn" aria-label="다음 단계 다시 실행" disabled>↷</button>
+        <button id="help" type="button" class="icon-btn" aria-label="도움말 및 설정" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <div id="lawReview" class="law-banner" role="status" hidden>
+      <span data-text="lawReviewText">2026년 한국전력 주택용 전기요금(저압·고압) 및 전력산업기반기금 2.7% 기준입니다. 연도 변경 후 한전ON(online.kepco.co.kr)에서 최신 요금표를 확인하세요.</span>
+    </div>
+
+    <div id="storageBanner" class="storage-banner" role="status" hidden>
+      <span data-text="storageRecoveryMsg">저장된 설정 형식을 읽을 수 없어 기본값으로 복원했습니다.</span>
+      <button id="recoverStorageBtn" type="button" class="btn-ghost" data-text="storageRecoverBtn">저장 데이터 초기화</button>
+    </div>
+
+    <div id="errorBanner" class="storage-banner" role="alert" hidden>
+      <span data-text="errorRecovery">예상치 못한 오류가 발생했습니다. 입력을 초기화하거나 새로고침하세요.</span>
+      <button id="errorReset" type="button" class="btn-ghost" data-text="reset">초기화</button>
+    </div>
+
+    <div class="workbench-grid">
+      <div class="results-col">
+        <section class="card hero-card" aria-live="polite">
+          <div class="hero-head">
+            <span class="label" data-text="heroLabel">예상 월 전기요금 청구금액 (10원 미만 절사)</span>
+            <span id="statusPill" class="status-pill" data-status="warn">2구간 (중간 누진)</span>
+          </div>
+
+          <div class="hero-metric">
+            <output id="totalMonthlyOut" class="num">70,640원 / 월</output>
+            <span id="annualProjectedOut" class="sub-metric num">847,680원 / 년 (추정)</span>
+          </div>
+
+          <div class="compare-bars" aria-hidden="true">
+            <div class="bar-row">
+              <span class="bar-label" data-text="barLowLabel">주택용 저압 (단독·빌라)</span>
+              <div class="bar-track"><span id="barLowFill" class="bar-fill bar-low" style="width:100%"></span></div>
+              <strong id="barLowVal" class="bar-val num accent-text">70,640원</strong>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label" data-text="barHighLabel">주택용 고압 (아파트)</span>
+              <div class="bar-track"><span id="barHighFill" class="bar-fill bar-high" style="width:85%"></span></div>
+              <strong id="barHighVal" class="bar-val num">60,010원</strong>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label" data-text="barSubLabel">전기요금계 (세전)</span>
+              <div class="bar-track"><span id="barSubFill" class="bar-fill bar-sub" style="width:88.7%"></span></div>
+              <strong id="barSubVal" class="bar-val num">62,690원</strong>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label" data-text="barTaxLabel">부가세 10% + 기금</span>
+              <div class="bar-track"><span id="barTaxFill" class="bar-fill bar-tax" style="width:11.3%"></span></div>
+              <strong id="barTaxVal" class="bar-val num">7,959원</strong>
+            </div>
+          </div>
+
+          <div class="hero-foot-grid">
+            <div class="foot-cell">
+              <span class="muted" data-text="kpiSubtotalLabel">전기요금계 (세전 소계)</span>
+              <strong id="subtotalOut" class="num">62,690원</strong>
+              <small id="subtotalSub" class="cell-sub num">기본 1,600원 + 전력량 56,190원</small>
+            </div>
+            <div class="foot-cell">
+              <span class="muted" data-text="kpiTaxFundLabel">부가세(10%) + 전력기금</span>
+              <strong id="taxFundOut" class="num">7,959원</strong>
+              <small id="taxFundSub" class="cell-sub num">부가세 6,269원 + 기금(2.7%) 1,690원</small>
+            </div>
+            <div class="foot-cell">
+              <span class="muted" data-text="kpiVoltageGapLabel">저압 vs 고압 차액</span>
+              <strong id="voltageGapOut" class="num">+10,630원</strong>
+              <small id="voltageGapSub" class="cell-sub num">고압 대비 +10,630원 더 부담</small>
+            </div>
+            <div class="foot-cell">
+              <span class="muted" data-text="kpiNext50Label">추가 +50 kWh 예상 증가분</span>
+              <strong id="next50Out" class="num">+12,890원</strong>
+              <small id="next50Sub" class="cell-sub num">현재 구간 유지 · 평균 202원/kWh</small>
+            </div>
+          </div>
+
+          <p id="insightBanner" class="insight-banner"></p>
+        </section>
+
+        <section class="card breakdown-card">
+          <div class="section-head">
+            <h2 class="section-title" data-text="breakdownTitle">청구 항목별 상세 내역</h2>
+          </div>
+          <div class="table-wrap">
+            <table class="bill-table">
+              <thead>
+                <tr>
+                  <th scope="col" data-text="colItem">항목</th>
+                  <th scope="col" data-text="colDetail">산출 근거</th>
+                  <th scope="col" class="num-col" data-text="colAmount">금액</th>
+                </tr>
+              </thead>
+              <tbody id="breakdownBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <div class="controls-col">
+        <section class="card controls-card">
+          <div class="field">
+            <span class="label" data-text="presetLabel">자주 쓰는 가구 시나리오</span>
+            <div class="preset-grid" role="group">
+              <button id="presetSingle180Btn" type="button" class="preset-btn" aria-pressed="false" data-text="presetSingle180">1인 가구 · 180 kWh</button>
+              <button id="presetFamily350Btn" type="button" class="preset-btn" aria-pressed="true" data-text="presetFamily350">일반 가구 · 350 kWh</button>
+              <button id="presetSummer550Btn" type="button" class="preset-btn" aria-pressed="false" data-text="presetSummer550">여름 냉방 · 550 kWh</button>
+              <button id="presetAptHigh420Btn" type="button" class="preset-btn" aria-pressed="false" data-text="presetAptHigh420">아파트 고압 · 420 kWh</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="monthlyKwhInput" class="label" data-text="monthlyKwhLabel">월 전력 사용량 (kWh)</label>
+            <div class="stepper" dir="ltr">
+              <button id="kwhDown" type="button" aria-label="-50 kWh">−50</button>
+              <input size="1" id="monthlyKwhInput" type="text" inputmode="numeric" autocomplete="off" data-min="0" data-max="20000" value="350" dir="ltr">
+              <button id="kwhUp" type="button" aria-label="+50 kWh">+50</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="label" data-text="voltageLabel">계약 종별 (공급 전압)</span>
+            <div class="seg-row-2" role="group">
+              <button type="button" class="seg-btn" data-voltage-type="low" aria-pressed="true" data-text="voltageLowBtn">주택용 저압</button>
+              <button type="button" class="seg-btn" data-voltage-type="high" aria-pressed="false" data-text="voltageHighBtn">주택용 고압 (아파트)</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="label" data-text="seasonLabel">적용 계절 (하계 누진 완화 · 슈퍼유저)</span>
+            <div class="seg-row-3" role="group">
+              <button type="button" class="seg-btn" data-season="other" aria-pressed="true" data-text="seasonOtherBtn">기타계절 (3–6, 9–11월)</button>
+              <button type="button" class="seg-btn" data-season="summer" aria-pressed="false" data-text="seasonSummerBtn">하계 (7–8월 확대)</button>
+              <button type="button" class="seg-btn" data-season="winter" aria-pressed="false" data-text="seasonWinterBtn">동계 (12–2월)</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="label" data-text="fundLabel">전력산업기반기금 요율</span>
+            <div class="seg-row-3" role="group">
+              <button type="button" class="seg-btn" data-fund-mode="y2025_27" aria-pressed="true" data-text="fund27Btn">2.7% (2025.07~현재)</button>
+              <button type="button" class="seg-btn" data-fund-mode="y2024_32" aria-pressed="false" data-text="fund32Btn">3.2% (2024.07~2025.06)</button>
+              <button type="button" class="seg-btn" data-fund-mode="legacy_37" aria-pressed="false" data-text="fund37Btn">3.7% (2024.06 이전)</button>
+            </div>
+          </div>
+
+          <details class="adv-box">
+            <summary data-text="advancedSummary">고급 단가 설정 (기후환경요금 · 연료비조정요금)</summary>
+            <div class="num-grid adv-grid">
+              <div class="field">
+                <label for="climateRateInput" class="label" data-text="climateRateLabel">기후환경요금 (원/kWh)</label>
+                <input size="1" id="climateRateInput" type="text" inputmode="decimal" autocomplete="off" value="9.0" dir="ltr">
+              </div>
+              <div class="field">
+                <label for="fuelAdjInput" class="label" data-text="fuelAdjLabel">연료비조정요금 (−5.0 ~ +5.0원/kWh)</label>
+                <input size="1" id="fuelAdjInput" type="text" inputmode="decimal" autocomplete="off" value="5.0" dir="ltr">
+              </div>
+            </div>
+          </details>
+
+          <p id="inputErrorMsg" class="field-error" role="alert" hidden></p>
+        </section>
+
+        <section class="card actions-card">
+          <p class="statutory-bar" data-text="formulaRuleBar">정수 BigInt 정밀 계산 · 전력량/기후/연료 원미만 절사 · 부가세 10% 반올림 · 기금(2.7%) 및 청구금액 10원 미만 절사</p>
+          <div class="trace-meta" dir="ltr">
+            <span data-text="traceLabel">적용 요금표:</span>
+            <code id="traceRuleVal">kr-kepco-2026 · 2026-12-30</code>
+          </div>
+
+          <button id="shareIncludeScenarioBtn" type="button" class="privacy-optin-btn" aria-pressed="false">
+            <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span data-text="shareIncludeScenarioLabel">공유 시 내 kWh 사용량·조건 링크(#) 포함</span>
+          </button>
+
+          <div class="action-row">
+            <button id="shareBtn" type="button" class="btn-primary">
+              <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4"/><path d="m15.4 6.5-6.8 4"/></svg>
+              <span data-text="shareResultBtn">공유</span>
+            </button>
+            <button id="copySummary" type="button" class="btn-secondary">
+              <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span data-text="copySummary">복사</span>
+            </button>
+            <button id="exportCsvBtn" type="button" class="btn-ghost" data-text="exportCsvBtn">CSV</button>
+            <button id="printBtn" type="button" class="btn-ghost" data-text="printBtn">인쇄</button>
+            <button id="resetBtn" type="button" class="btn-ghost" data-text="reset">초기화</button>
+          </div>
+
+          <div id="copyFallbackBox" class="copy-fallback" hidden>
+            <div class="copy-fallback-head">
+              <label for="copyFallbackArea" data-text="copyManualHint">아래 계산 결과를 선택해 복사하세요:</label>
+              <button id="closeCopyFallbackBtn" type="button" class="btn-ghost" data-text="close">닫기</button>
+            </div>
+            <textarea id="copyFallbackArea" rows="4" readonly></textarea>
+          </div>
+
+          <p id="disclaimerShort" class="disclaimer" data-text="disclaimerShort"></p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <dialog id="guideDialog" aria-labelledby="guide">
+    <div class="dialog-head">
+      <h2 id="guide" data-text="guideTitle">도움말 및 공식 요금 근거</h2>
+      <button id="closeGuide" type="button" class="icon-btn" aria-label="닫기">×</button>
+    </div>
+
+    <div class="dialog-body">
+      <div class="lang-row">
+        <label for="language" data-text="language">언어</label>
+        <select id="language">
+          <option value="" data-text="auto">자동</option>
+          <option value="ko">한국어</option>
+          <option value="en">English</option>
+        </select>
+      </div>
+
+      <p data-text="guideIntro"></p>
+
+      <h3 data-text="guideFormulaTitle">공식 계산 및 절사 규칙</h3>
+      <ul class="guide-list">
+        <li data-text="guideFormula1"></li>
+        <li data-text="guideFormula2"></li>
+        <li data-text="guideFormula3"></li>
+      </ul>
+      <p class="source-code-note">
+        <span data-text="guideSourceLink">한전ON 공식 전기요금표 확인 ↗</span>
+        <code dir="ltr">online.kepco.co.kr/PRM004D00</code>
+      </p>
+      <p data-text="guidePrivacy"></p>
+
+      <!-- web:install -->
+      <div class="install-box">
+        <p id="installGuide"></p>
+        <button id="update" type="button" hidden data-text="checkUpdate">업데이트 확인 및 설치</button>
+        <p data-text="browserUpdates"></p>
+        <span id="updateStatus" role="status"></span>
+        <a id="offline" href="./offline.html" download="kr-kepco-bill.html" data-text="download">오프라인 단일 HTML 다운로드</a>
+        <p data-text="downloadHelp"></p>
+        <details id="versions">
+          <summary data-text="pastTitle">버전 기록</summary>
+          <div class="current-version"><span data-text="pastCurrent">현재 버전</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
+          <p data-text="pastHint"></p>
+          <p id="versionNotice" role="status" hidden></p>
+          <ul id="pastVersions"></ul>
+          <button id="allVersions" type="button" data-text="pastAll" hidden>모든 버전 보기</button>
+        </details>
+      </div>
+      <!-- /web:install -->
+
+      <p class="license-row">
+        <a href="./LICENSE" dir="ltr">MIT License</a>
+      </p>
+      <p class="author-note" data-text="author"></p>
+
+      <div class="dialog-links">
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=kr-kepco-bill&amp;lang=ko&amp;v=v001" target="_blank" rel="noopener noreferrer" data-text="feedback">오류 제보 / 건의 / 요청</a>
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">TaiOne의 다른 앱 보기 ↗</a>
+      </div>
+    </div>
   </dialog>
-  <div id="toast" popover="manual" role="status" aria-live="polite"></div>
+
+  <div id="toast" class="toast" popover="manual" role="status" aria-live="polite"></div>
 </body>
 </html>

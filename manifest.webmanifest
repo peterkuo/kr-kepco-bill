@@ -1,22 +1,14 @@
 {
-  "name": "kr-kepco-bill",
-  "short_name": "kr-kepco-bill",
-  "lang": "en",
+  "name": "한전(KEPCO) 주택용 전기요금 계산기",
+  "short_name": "KEPCO 전기요금",
+  "description": "한국전력(KEPCO) 2026 주택용 저압·고압 3단계 누진 전기요금, 하계 확대 구간, 슈퍼유저, 기후환경·연료비조정, 부가세 10% 및 전력기금 2.7% 오프라인 계산기",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f5f3ec",
-  "theme_color": "#f5f3ec",
+  "background_color": "#f4f5f2",
+  "theme_color": "#f4f5f2",
   "icons": [
-    {
-      "src": "./icons/app-192.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "./icons/app-512.png",
-      "sizes": "512x512",
-      "type": "image/png"
-    }
+    { "src": "./icons/app-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./icons/app-512.png", "sizes": "512x512", "type": "image/png" }
   ]
 }

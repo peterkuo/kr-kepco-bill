@@ -1,0 +1,63 @@
+{
+  "version": "1.0.0",
+  "sourceVersion": "calculator-kit-1.0.0",
+  "shared": [
+    "calc-kit.js",
+    "tools/calculator-kit/calc-kit.css",
+    "tools/calculator-kit/runtime/json-schema-check.mjs",
+    "tools/calculator-kit/runtime/numeric.mjs",
+    "tools/calculator-kit/runtime/calendar.mjs",
+    "tools/calculator-kit/runtime/primitives.mjs",
+    "tools/calculator-kit/runtime/validate.mjs",
+    "tools/calculator-kit/runtime/engine.mjs",
+    "tools/calculator-kit/runtime/runtime-ui.mjs"
+  ],
+  "artifacts": [
+    "calc-descriptor.js",
+    "tools/calculator-kit/descriptor.json",
+    "tools/calculator-kit/calculator-kit.lock.json",
+    "tools/oracles/index.json"
+  ],
+  "checks": {
+    "amountInput": {
+      "kind": "amount",
+      "basis": "KR-KEPCO-AMOUNT-001: Exact integer kWh (0..20,000) strictly rejecting grouping commas (1,000), decimals (350.5), and negatives (-1)",
+      "regional": true
+    },
+    "monthlyKwhField": {
+      "kind": "field",
+      "basis": "KR-KEPCO-FIELD-KWH-001: Invalid, fractional, grouped, or >20,000 kWh retracts finalBillKrw and recovers cleanly",
+      "regional": true
+    },
+    "climateRateField": {
+      "kind": "field",
+      "basis": "KR-KEPCO-FIELD-CLIMATE-001: Climate & Environmental Charge accepts 0.0..50.0 KRW/kWh (1 decimal) and retracts on >1 decimal or >50.0",
+      "regional": true
+    },
+    "fuelAdjField": {
+      "kind": "field",
+      "basis": "KR-KEPCO-FIELD-FUEL-001: Fuel Cost Adjustment accepts -5.0..+5.0 KRW/kWh (1 decimal, signed) and retracts outside statutory cap",
+      "regional": true
+    },
+    "otherT1ToT2Boundary": {
+      "kind": "boundary",
+      "basis": "KR-KEPCO-BOUNDARY-OTHER-200: Other-season Low-Voltage transitions from Tier 1 (basic KRW 910, 120.0/kWh) to Tier 2 (basic KRW 1,600, 214.6/kWh) above 200 kWh",
+      "regional": true
+    },
+    "otherT2ToT3Boundary": {
+      "kind": "boundary",
+      "basis": "KR-KEPCO-BOUNDARY-OTHER-400: Other-season Low-Voltage transitions from Tier 2 (basic KRW 1,600, 214.6/kWh) to Tier 3 (basic KRW 7,300, 307.3/kWh) above 400 kWh",
+      "regional": true
+    },
+    "summerT1ToT2Boundary": {
+      "kind": "boundary",
+      "basis": "KR-KEPCO-BOUNDARY-SUMMER-300: Summer Jul-Aug Low-Voltage expanded Tier 1 extends to 300 kWh before Tier 2 cliff at 301 kWh",
+      "regional": true
+    },
+    "summerSuperUserBoundary": {
+      "kind": "boundary",
+      "basis": "KR-KEPCO-BOUNDARY-SUPERUSER-1000: Summer Jul-Aug Low-Voltage triggers Super-User surcharge (KRW 736.2/kWh) above 1,000 kWh",
+      "regional": true
+    }
+  }
+}

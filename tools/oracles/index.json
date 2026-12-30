@@ -1,0 +1,841 @@
+{
+  "schemaVersion": "1.0.0",
+  "appId": "kr-kepco-bill",
+  "cases": [
+    {
+      "id": "KR-KEPCO-01-DEFAULT-FAMILY-350KWH-LV-OTHER",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "kr-kepco-2026",
+      "sourceRefs": [
+        "KEPCO-Residential-LV-Tariff-2023-05-16",
+        "MOTIE-Basis-Fund-2.7pct-2025-07-01"
+      ],
+      "input": {
+        "monthlyKwh": "350",
+        "voltageType": "low",
+        "season": "other",
+        "climateRateKrw": "9.0",
+        "fuelAdjKrw": "5.0",
+        "fundRateMode": "y2025_27"
+      },
+      "expected": {
+        "topTierCode": "2",
+        "tier1Kwh": "200",
+        "tier2Kwh": "150",
+        "tier3Kwh": "0",
+        "superUserKwh": "0",
+        "basicChargeKrw": "1600",
+        "usageChargeKrw": "56190",
+        "climateChargeKrw": "3150",
+        "fuelAdjChargeKrw": "1750",
+        "subtotalKrw": "62690",
+        "vatKrw": "6269",
+        "fundKrw": "1690",
+        "finalBillKrw": "70640",
+        "highFinalBillKrw": "60010",
+        "voltageSavingsKrw": "10630",
+        "kwhToNextTier": "50",
+        "next50KwhCostKrw": "12890"
+      },
+      "derivation": [
+        "Usage: 200 * 120.0 (24,000) + 150 * 214.6 (32,190) = 56,190 KRW; Tier 2 Basic = 1,600 KRW",
+        "Climate = 350 * 9.0 = 3,150 KRW; Fuel Adj = 350 * 5.0 = 1,750 KRW -> Subtotal = 62,690 KRW",
+        "VAT 10% (HALF_UP) = 6,269 KRW; Fund 2.7% (FLOOR 10 KRW) = floor(1,692.63/10)*10 = 1,690 KRW",
+        "Final Bill = floor((62,690 + 6,269 + 1,690)/10)*10 = floor(70,649/10)*10 = 70,640 KRW"
+      ]
+    },
+    {
+      "id": "KR-KEPCO-02-SINGLE-180KWH-LV-OTHER-T1",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "kr-kepco-2026",
+      "sourceRefs": [
+        "KEPCO-Residential-LV-Tariff-2023-05-16",
+        "MOTIE-Basis-Fund-2.7pct-2025-07-01"
+      ],
+      "input": {
+        "monthlyKwh": "180",
+        "voltageType": "low",
+        "season": "other",
+        "climateRateKrw": "9.0",
+        "fuelAdjKrw": "5.0",
+        "fundRateMode": "y2025_27"
+      },
+      "expected": {
+        "topTierCode": "1",
+        "basicChargeKrw": "910",
+        "usageChargeKrw": "21600",
+        "climateChargeKrw": "1620",
+        "fuelAdjChargeKrw": "900",
+        "subtotalKrw": "25030",
+        "vatKrw": "2503",
+        "fundKrw": "670",
+        "finalBillKrw": "28200",
+        "kwhToNextTier": "20"
+      },
+      "derivation": [
+        "Tier 1: 180 * 120.0 = 21,600 + Basic 910 + Climate 1,620 + Fuel 900 = 25,030 KRW",
+        "VAT = 2,503; Fund 2.7% = floor(675.81/10)*10 = 670 -> Pre-floor 28,203 -> Final = 28,200 KRW"
+      ]
+    },
+    {
+      "id": "KR-KEPCO-03-SUMMER-AC-550KWH-LV-EXPANDED",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "kr-kepco-2026",
+      "sourceRefs": [
+        "KEPCO-Summer-Expanded-Tiers-Jul-Aug",
+        "MOTIE-Basis-Fund-2.7pct-2025-07-01"
+      ],
+      "input": {
+        "monthlyKwh": "550",
+        "voltageType": "low",
+        "season": "summer",
+        "climateRateKrw": "9.0",
+        "fuelAdjKrw": "5.0",
+        "fundRateMode": "y2025_27"
+      },
+      "expected": {
+        "topTierCode": "3",
+        "tier1Kwh": "300",
+        "tier2Kwh": "150",
+        "tier3Kwh": "100",
+        "basicChargeKrw": "7300",
+        "usageChargeKrw": "98920",
+        "climateChargeKrw": "4950",
+        "fuelAdjChargeKrw": "2750",
+        "subtotalKrw": "113920",
+        "vatKrw": "11392",
+        "fundKrw": "3070",
+        "finalBillKrw": "128380",
+        "kwhToNextTier": "450"
+      },
+      "derivation": [
+        "Summer expanded tiers: 300*120 (36,000) + 150*214.6 (32,190) + 100*307.3 (30,730) = 98,920 KRW",
+        "Subtotal = 7,300 + 98,920 + 4,950 + 2,750 = 113,920; VAT = 11,392; Fund = 3,070 -> Final = 128,380 KRW"
+      ]
+    },
+    {
+      "id": "KR-KEPCO-04-APT-HIGH-420KWH-HV-OTHER",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "kr-kepco-2026",
+      "sourceRefs": [
+        "KEPCO-Residential-HV-Tariff-2023-05-16",
+        "MOTIE-Basis-Fund-2.7pct-2025-07-01"
+      ],
+      "input": {
+        "monthlyKwh": "420",
+        "voltageType": "high",
+        "season": "other",
+        "climateRateKrw": "9.0",
+        "fuelAdjKrw": "5.0",
+        "fundRateMode": "y2025_27"
+      },
+      "expected": {
+        "topTierCode": "3",
+        "basicChargeKrw": "6060",
+        "usageChargeKrw": "60646",
+        "subtotalKrw": "72586",
+        "vatKrw": "7259",
+        "fundKrw": "1950",
+        "finalBillKrw": "81790",
+        "lowFinalBillKrw": "97190",
+        "voltageSavingsKrw": "15400"
+      },
+      "derivation": [
+        "HV Other: 200*105 (21,000) + 200*174 (34,800) + 20*242.3 (4,846) = 60,646 + Basic 6,060 + 3,780 + 2,100 = 72,586",
+        "VAT = HALF_UP(7,258.6) = 7,259; Fund 2.7% = 1,950 -> Pre-floor 81,795 -> Final = 81,790 KRW (saves 15,400 vs LV 97,190)"
+      ]
+    },
+    {
+      "id": "KR-KEPCO-05-LV-OTHER-T1-CAP-200KWH",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "kr-kepco-2026",
+      "sourceRefs": [
+        "KEPCO-Residential-LV-Tariff-2023-05-16"
+      ],
+      "input": {
+        "monthlyKwh": "200",
+        "voltageType": "low",
+        "season": "other",
+        "climateRateKrw": "9.0",
+        "fuelAdjKrw": "5.0",
+        "fundRateMode": "y2025_27"
+      },
+      "expected": {
+        "topTierCode": "1",
+        "basicChargeKrw": "910",
+        "usageChargeKrw": "24000",
+        "subtotalKrw": "27710",
+        "vatKrw": "2771",
+        "fundKrw": "740",
+        "finalBillKrw": "31220"
+      },
+      "derivation": [
+        "Exact Tier 1 cap (200 kWh): 910 + 24,000 + 1,800 + 1,000 = 27,710 -> VAT 2,771 + Fund 740 -> Final 31,220 KRW"
+      ]
+    },
+    {
+      "id": "KR-KEPCO-06-LV-OTHER-T2-CLIFF-201KWH",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "kr-kepco-2026",
+      "sourceRefs": [
+        "KEPCO-Residential-LV-Tariff-2023-05-16"
+      ],
+      "input": {
+        "monthlyKwh": "201",
+        "voltageType": "low",
+        "season": "other",
+        "climateRateKrw": "9.0",
+        "fuelAdjKrw": "5.0",
+        "fundRateMode": "y2025_27"
+      },
+      "expected": {
+        "topTierCode": "2",
+        "basicChargeKrw": "1600",
+        "usageChargeKrw": "24214",
+        "subtotalKrw": "28628",
+        "vatKrw": "2863",
+        "fundKrw": "770",
+        "finalBillKrw": "32260"
+      },
+      "derivation": [
+        "201 kWh crosses into Tier 2: usage = floor(24,000 + 214.6) = 24,214; Basic jumps 910 -> 1,600; Subtotal = 28,628 -> Final = 32,260 KRW"
+      ]
+    },
+    {
+      "id": "KR-KEPCO-07-LV-OTHER-T2-CAP-400KWH",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "kr-kepco-2026",
+      "sourceRefs": [
+        "KEPCO-Residential-LV-Tariff-2023-05-16"
+      ],
+      "input": {
+        "monthlyKwh": "400",
+        "voltageType": "low",
+        "season": "other",
+        "climateRateKrw": "9.0",
+        "fuelAdjKrw": "5.0",
+        "fundRateMode": "y2025_27"
+      },
+      "expected": {
+        "topTierCode": "2",
+        "basicChargeKrw": "1600",
+        "usageChargeKrw": "66920",
+        "subtotalKrw": "74120",
+        "vatKrw": "7412",
+        "fundKrw": "2000",
+        "finalBillKrw": "83530"
+      },
+      "derivation": [
+        "Exact Tier 2 cap (400 kWh): 1,600 + 66,920 + 3,600 + 2,000 = 74,120 -> VAT 7,412 + Fund 2,000 -> Final = 83,530 KRW"
+      ]
+    },
+    {
+      "id": "KR-KEPCO-08-LV-OTHER-T3-CLIFF-401KWH",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "kr-kepco-2026",
+      "sourceRefs": [
+        "KEPCO-Residential-LV-Tariff-2023-05-16"
+      ],
+      "input": {
+        "monthlyKwh": "401",
+        "voltageType": "low",
+        "season": "other",
+        "climateRateKrw": "9.0",
+        "fuelAdjKrw": "5.0",
+        "fundRateMode": "y2025_27"
+      },
+      "expected": {
+        "topTierCode": "3",
+        "basicChargeKrw": "7300",
+        "usageChargeKrw": "67227",
+        "subtotalKrw": "80141",
+        "vatKrw": "8014",
+        "fundKrw": "2160",
+        "finalBillKrw": "90310"
+      },
+      "derivation": [
+        "401 kWh hits Tier 3 basic cliff (+5,700 KRW): 7,300 + floor(66,920 + 307.3) + 3,609 + 2,005 = 80,141 -> Final = 90,310 KRW"
+      ]
+    },
+    {
+      "id": "KR-KEPCO-09-LV-SUMMER-T1-CAP-300KWH",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "kr-kepco-2026",
+      "sourceRefs": [
+        "KEPCO-Summer-Expanded-Tiers-Jul-Aug"
+      ],
+      "input": {
+        "monthlyKwh": "300",
+        "voltageType": "low",
+        "season": "summer",
+        "climateRateKrw": "9.0",
+        "fuelAdjKrw": "5.0",
+        "fundRateMode": "y2025_27"
+      },
+      "expected": {
+        "topTierCode": "1",
+        "basicChargeKrw": "910",
+        "usageChargeKrw": "36000",
+        "subtotalKrw": "41110",
+        "vatKrw": "4111",
+        "fundKrw": "1100",
+        "finalBillKrw": "46320"
+      },
+      "derivation": [
+        "Summer Tier 1 cap (300 kWh): 910 + 36,000 + 2,700 + 1,500 = 41,110 -> VAT 4,111 + Fund 1,100 -> Final = 46,320 KRW"
+      ]
+    },
+    {
+      "id": "KR-KEPCO-10-LV-SUMMER-T2-CLIFF-301KWH",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "kr-kepco-2026",
+      "sourceRefs": [
+        "KEPCO-Summer-Expanded-Tiers-Jul-Aug"
+      ],
+      "input": {
+        "monthlyKwh": "301",
+        "voltageType": "low",
+        "season": "summer",
+        "climateRateKrw": "9.0",
+        "fuelAdjKrw": "5.0",
+        "fundRateMode": "y2025_27"
+      },
+      "expected": {
+        "topTierCode": "2",
+        "basicChargeKrw": "1600",
+        "usageChargeKrw": "36214",
+        "subtotalKrw": "42028",
+        "vatKrw": "4203",
+        "fundKrw": "1130",
+        "finalBillKrw": "47360"
+      },
+      "derivation": [
+        "Summer 301 kWh crosses into Tier 2: 1,600 + 36,214 + 2,709 + 1,505 = 42,028 -> VAT 4,203 + Fund 1,130 -> Final = 47,360 KRW"
+      ]
+    },
+    {
+      "id": "KR-KEPCO-11-LV-SUMMER-T2-CAP-450KWH",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "kr-kepco-2026",
+      "sourceRefs": [
+        "KEPCO-Summer-Expanded-Tiers-Jul-Aug"
+      ],
+      "input": {
+        "monthlyKwh": "450",
+        "voltageType": "low",
+        "season": "summer",
+        "climateRateKrw": "9.0",
+        "fuelAdjKrw": "5.0",
+        "fundRateMode": "y2025_27"
+      },
+      "expected": {
+        "topTierCode": "2",
+        "basicChargeKrw": "1600",
+        "usageChargeKrw": "68190",
+        "subtotalKrw": "76090",
+        "vatKrw": "7609",
+        "fundKrw": "2050",
+        "finalBillKrw": "85740"
+      },
+      "derivation": [
+        "Summer Tier 2 cap (450 kWh): 1,600 + 68,190 + 4,050 + 2,250 = 76,090 -> VAT 7,609 + Fund 2,050 -> Final = 85,740 KRW"
+      ]
+    },
+    {
+      "id": "KR-KEPCO-12-LV-SUMMER-T3-CLIFF-451KWH",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "kr-kepco-2026",
+      "sourceRefs": [
+        "KEPCO-Summer-Expanded-Tiers-Jul-Aug"
+      ],
+      "input": {
+        "monthlyKwh": "451",
+        "voltageType": "low",
+        "season": "summer",
+        "climateRateKrw": "9.0",
+        "fuelAdjKrw": "5.0",
+        "fundRateMode": "y2025_27"
+      },
+      "expected": {
+        "topTierCode": "3",
+        "basicChargeKrw": "7300",
+        "usageChargeKrw": "68497",
+        "subtotalKrw": "82111",
+        "vatKrw": "8211",
+        "fundKrw": "2210",
+        "finalBillKrw": "92530"
+      },
+      "derivation": [
+        "Summer 451 kWh hits Tier 3 cliff: 7,300 + 68,497 + 4,059 + 2,255 = 82,111 -> VAT 8,211 + Fund 2,210 -> Final = 92,530 KRW"
+      ]
+    },
+    {
+      "id": "KR-KEPCO-13-LV-SUMMER-SUPERUSER-1050KWH",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "kr-kepco-2026",
+      "sourceRefs": [
+        "KEPCO-SuperUser-Tariff-1000kWh-736.2"
+      ],
+      "input": {
+        "monthlyKwh": "1050",
+        "voltageType": "low",
+        "season": "summer",
+        "climateRateKrw": "9.0",
+        "fuelAdjKrw": "5.0",
+        "fundRateMode": "y2025_27"
+      },
+      "expected": {
+        "topTierCode": "4",
+        "superUserKwh": "50",
+        "basicChargeKrw": "7300",
+        "usageChargeKrw": "274015",
+        "subtotalKrw": "296015",
+        "vatKrw": "29602",
+        "fundKrw": "7990",
+        "finalBillKrw": "333600"
+      },
+      "derivation": [
+        "LV Summer Super-User (1,050 kWh): 300*120 + 150*214.6 + 550*307.3 + 50*736.2 = 274,015 + Basic 7,300 + 9,450 + 5,250 = 296,015",
+        "VAT = HALF_UP(29,601.5) = 29,602; Fund 2.7% = 7,990 -> Pre-floor 333,607 -> Final = 333,600 KRW"
+      ]
+    },
+    {
+      "id": "KR-KEPCO-14-HV-WINTER-SUPERUSER-1100KWH",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "kr-kepco-2026",
+      "sourceRefs": [
+        "KEPCO-SuperUser-Tariff-HV-601.3"
+      ],
+      "input": {
+        "monthlyKwh": "1100",
+        "voltageType": "high",
+        "season": "winter",
+        "climateRateKrw": "9.0",
+        "fuelAdjKrw": "5.0",
+        "fundRateMode": "y2025_27"
+      },
+      "expected": {
+        "topTierCode": "4",
+        "superUserKwh": "100",
+        "basicChargeKrw": "6060",
+        "usageChargeKrw": "261310",
+        "subtotalKrw": "282770",
+        "vatKrw": "28277",
+        "fundKrw": "7630",
+        "finalBillKrw": "318670"
+      },
+      "derivation": [
+        "HV Winter Super-User (1,100 kWh): 200*105 + 200*174 + 600*242.3 + 100*601.3 = 261,310 + Basic 6,060 + 9,900 + 5,500 = 282,770",
+        "VAT = 28,277; Fund 2.7% = 7,630 -> Pre-floor 318,677 -> Final = 318,670 KRW"
+      ]
+    },
+    {
+      "id": "KR-KEPCO-15-FUND-RATE-COMPARE-32PCT-VS-27PCT",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "kr-kepco-2026",
+      "sourceRefs": [
+        "MOTIE-Basis-Fund-3.2pct-2024-07-01"
+      ],
+      "input": {
+        "monthlyKwh": "350",
+        "voltageType": "low",
+        "season": "other",
+        "climateRateKrw": "9.0",
+        "fuelAdjKrw": "5.0",
+        "fundRateMode": "y2024_32"
+      },
+      "expected": {
+        "subtotalKrw": "62690",
+        "vatKrw": "6269",
+        "fundKrw": "2000",
+        "finalBillKrw": "70950"
+      },
+      "derivation": [
+        "Prior 2024-07-01 Fund rate 3.2%: floor(62,690 * 32 / 10,000)*10 = 2,000 KRW -> Final = 70,950 KRW (+310 KRW vs 2025-07-01 2.7% rate)"
+      ]
+    },
+    {
+      "id": "KR-KEPCO-16-ZERO-KWH-MIN-CHARGE-1000KRW",
+      "kind": "edge",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "kr-kepco-2026",
+      "sourceRefs": [
+        "KEPCO-Minimum-Monthly-Charge-1000KRW"
+      ],
+      "input": {
+        "monthlyKwh": "0",
+        "voltageType": "low",
+        "season": "other",
+        "climateRateKrw": "9.0",
+        "fuelAdjKrw": "5.0",
+        "fundRateMode": "y2025_27"
+      },
+      "expected": {
+        "minChargeApplied": "1",
+        "basicChargeKrw": "910",
+        "usageChargeKrw": "0",
+        "basePlusUsageKrw": "1000",
+        "subtotalKrw": "1000",
+        "vatKrw": "100",
+        "fundKrw": "20",
+        "finalBillKrw": "1120",
+        "avgKrwPerKwh": "0"
+      },
+      "derivation": [
+        "0 kWh triggers KEPCO 1,000 KRW minimum monthly charge: Subtotal = 1,000; VAT = 100; Fund 2.7% = floor(27/10)*10 = 20 -> Final = 1,120 KRW"
+      ]
+    },
+    {
+      "id": "KR-KEPCO-17-NEGATIVE-FUEL-ADJ-MINUS5",
+      "kind": "edge",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "kr-kepco-2026",
+      "sourceRefs": [
+        "KEPCO-Fuel-Cost-Adjustment-Band-5KRW"
+      ],
+      "input": {
+        "monthlyKwh": "350",
+        "voltageType": "low",
+        "season": "other",
+        "climateRateKrw": "9.0",
+        "fuelAdjKrw": "-5.0",
+        "fundRateMode": "y2025_27"
+      },
+      "expected": {
+        "fuelAdjChargeKrw": "-1750",
+        "subtotalKrw": "59190",
+        "vatKrw": "5919",
+        "fundKrw": "1590",
+        "finalBillKrw": "66690"
+      },
+      "derivation": [
+        "Negative fuel adjustment -5.0 KRW/kWh: 350 * -5 = -1,750 KRW -> Subtotal = 59,190; VAT = 5,919; Fund 2.7% = 1,590 -> Final = 66,690 KRW"
+      ]
+    },
+    {
+      "id": "KR-KEPCO-18-HV-ZERO-KWH-50PCT-BASIC-400KRW",
+      "kind": "edge",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "kr-kepco-2026",
+      "sourceRefs": [
+        "KEPCO-HV-Zero-kWh-50pct-Basic-365KRW"
+      ],
+      "input": {
+        "monthlyKwh": "0",
+        "voltageType": "high",
+        "season": "other",
+        "climateRateKrw": "9.0",
+        "fuelAdjKrw": "5.0",
+        "fundRateMode": "y2025_27"
+      },
+      "expected": {
+        "minChargeApplied": "0",
+        "basicChargeKrw": "365",
+        "usageChargeKrw": "0",
+        "basePlusUsageKrw": "365",
+        "subtotalKrw": "365",
+        "vatKrw": "37",
+        "fundKrw": "0",
+        "finalBillKrw": "400",
+        "lowFinalBillKrw": "1120",
+        "voltageSavingsKrw": "720"
+      },
+      "derivation": [
+        "High-Voltage 0 kWh bills 50% of Tier-1 basic charge (730 * 50% = 365 KRW), without the Low-Voltage 1,000 KRW minimum floor",
+        "Subtotal = 365 KRW; VAT 10% (HALF_UP) = 37 KRW; Fund 2.7% (FLOOR 10 KRW) = floor(9.855/10)*10 = 0 KRW",
+        "Pre-floor = 402 KRW -> Final Bill = 400 KRW (saves 720 KRW vs Low-Voltage 0 kWh bill of 1,120 KRW)"
+      ]
+    }
+  ],
+  "r230Probes": {
+    "amount": {
+      "basis": "KR-KEPCO-AMOUNT-001: Exact integer kWh (0..20,000) strictly rejecting grouping commas (1,000), decimals (350.5), and negatives (-1)",
+      "digits": 0,
+      "decimal": ".",
+      "allowGrouping": false,
+      "signed": false,
+      "empty": null,
+      "zero": 0,
+      "min": "0",
+      "max": "20000",
+      "grouped": [
+        "1,000",
+        null
+      ],
+      "extra": [
+        [
+          "350",
+          350
+        ],
+        [
+          "1050",
+          1050
+        ],
+        [
+          "1,000",
+          null
+        ],
+        [
+          "350.5",
+          null
+        ],
+        [
+          "-10",
+          null
+        ],
+        [
+          "20000",
+          20000
+        ],
+        [
+          "20001",
+          null
+        ]
+      ]
+    },
+    "fields": {
+      "monthlyKwhField": {
+        "basis": "KR-KEPCO-FIELD-KWH-001: Invalid, fractional, grouped, or >20,000 kWh retracts finalBillKrw and recovers cleanly",
+        "field": "monthlyKwh",
+        "outputId": "finalBillKrw",
+        "valid": [
+          "350",
+          70640
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-5",
+            null
+          ],
+          [
+            "350.5",
+            null
+          ],
+          [
+            "1,000",
+            null
+          ],
+          [
+            "25000",
+            null
+          ],
+          [
+            "0",
+            1120
+          ],
+          [
+            "180",
+            28200
+          ]
+        ]
+      },
+      "climateRateField": {
+        "basis": "KR-KEPCO-FIELD-CLIMATE-001: Climate & Environmental Charge accepts 0.0..50.0 KRW/kWh (1 decimal) and retracts on >1 decimal or >50.0",
+        "field": "climateRateKrw",
+        "outputId": "climateChargeKrw",
+        "valid": [
+          "9.0",
+          3150
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1.0",
+            null
+          ],
+          [
+            "9.12",
+            null
+          ],
+          [
+            "55.0",
+            null
+          ],
+          [
+            "0.0",
+            0
+          ],
+          [
+            "9.0",
+            3150
+          ]
+        ]
+      },
+      "fuelAdjField": {
+        "basis": "KR-KEPCO-FIELD-FUEL-001: Fuel Cost Adjustment accepts -5.0..+5.0 KRW/kWh (1 decimal, signed) and retracts outside statutory cap",
+        "field": "fuelAdjKrw",
+        "outputId": "fuelAdjChargeKrw",
+        "valid": [
+          "5.0",
+          1750
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-6.0",
+            null
+          ],
+          [
+            "5.1",
+            null
+          ],
+          [
+            "5.05",
+            null
+          ],
+          [
+            "0.0",
+            0
+          ],
+          [
+            "-5.0",
+            -1750
+          ]
+        ]
+      }
+    },
+    "boundaries": {
+      "otherT1ToT2Boundary": {
+        "basis": "KR-KEPCO-BOUNDARY-OTHER-200: Other-season Low-Voltage transitions from Tier 1 (basic KRW 910, 120.0/kWh) to Tier 2 (basic KRW 1,600, 214.6/kWh) above 200 kWh",
+        "field": "monthlyKwh",
+        "outputId": "finalBillKrw",
+        "before": [
+          {
+            "monthlyKwh": "199",
+            "voltageType": "low",
+            "season": "other"
+          },
+          31070
+        ],
+        "at": [
+          {
+            "monthlyKwh": "200",
+            "voltageType": "low",
+            "season": "other"
+          },
+          31220
+        ],
+        "after": [
+          {
+            "monthlyKwh": "201",
+            "voltageType": "low",
+            "season": "other"
+          },
+          32260
+        ]
+      },
+      "otherT2ToT3Boundary": {
+        "basis": "KR-KEPCO-BOUNDARY-OTHER-400: Other-season Low-Voltage transitions from Tier 2 (basic KRW 1,600, 214.6/kWh) to Tier 3 (basic KRW 7,300, 307.3/kWh) above 400 kWh",
+        "field": "monthlyKwh",
+        "outputId": "finalBillKrw",
+        "before": [
+          {
+            "monthlyKwh": "399",
+            "voltageType": "low",
+            "season": "other"
+          },
+          83270
+        ],
+        "at": [
+          {
+            "monthlyKwh": "400",
+            "voltageType": "low",
+            "season": "other"
+          },
+          83530
+        ],
+        "after": [
+          {
+            "monthlyKwh": "401",
+            "voltageType": "low",
+            "season": "other"
+          },
+          90310
+        ]
+      },
+      "summerT1ToT2Boundary": {
+        "basis": "KR-KEPCO-BOUNDARY-SUMMER-300: Summer Jul-Aug Low-Voltage expanded Tier 1 extends to 300 kWh before Tier 2 cliff at 301 kWh",
+        "field": "monthlyKwh",
+        "outputId": "finalBillKrw",
+        "before": [
+          {
+            "monthlyKwh": "299",
+            "voltageType": "low",
+            "season": "summer"
+          },
+          46170
+        ],
+        "at": [
+          {
+            "monthlyKwh": "300",
+            "voltageType": "low",
+            "season": "summer"
+          },
+          46320
+        ],
+        "after": [
+          {
+            "monthlyKwh": "301",
+            "voltageType": "low",
+            "season": "summer"
+          },
+          47360
+        ]
+      },
+      "summerSuperUserBoundary": {
+        "basis": "KR-KEPCO-BOUNDARY-SUPERUSER-1000: Summer Jul-Aug Low-Voltage triggers Super-User surcharge (KRW 736.2/kWh) above 1,000 kWh",
+        "field": "monthlyKwh",
+        "outputId": "topTierCode",
+        "before": [
+          {
+            "monthlyKwh": "999",
+            "voltageType": "low",
+            "season": "summer"
+          },
+          3
+        ],
+        "at": [
+          {
+            "monthlyKwh": "1000",
+            "voltageType": "low",
+            "season": "summer"
+          },
+          3
+        ],
+        "after": [
+          {
+            "monthlyKwh": "1001",
+            "voltageType": "low",
+            "season": "summer"
+          },
+          4
+        ]
+      }
+    }
+  }
+}
