@@ -6,7 +6,7 @@
       "id": "KR-KEPCO-01-DEFAULT-FAMILY-350KWH-LV-OTHER",
       "kind": "normal",
       "origin": "independent-hand-calculation",
-      "ruleVersion": "kr-kepco-2026",
+      "ruleVersion": "kr-kepco-2027q1",
       "sourceRefs": [
         "KEPCO-Residential-LV-Tariff-2023-05-16",
         "MOTIE-Basis-Fund-2.7pct-2025-07-01"
@@ -49,7 +49,7 @@
       "id": "KR-KEPCO-02-SINGLE-180KWH-LV-OTHER-T1",
       "kind": "normal",
       "origin": "independent-hand-calculation",
-      "ruleVersion": "kr-kepco-2026",
+      "ruleVersion": "kr-kepco-2027q1",
       "sourceRefs": [
         "KEPCO-Residential-LV-Tariff-2023-05-16",
         "MOTIE-Basis-Fund-2.7pct-2025-07-01"
@@ -83,7 +83,7 @@
       "id": "KR-KEPCO-03-SUMMER-AC-550KWH-LV-EXPANDED",
       "kind": "normal",
       "origin": "independent-hand-calculation",
-      "ruleVersion": "kr-kepco-2026",
+      "ruleVersion": "kr-kepco-2027q1",
       "sourceRefs": [
         "KEPCO-Summer-Expanded-Tiers-Jul-Aug",
         "MOTIE-Basis-Fund-2.7pct-2025-07-01"
@@ -120,7 +120,7 @@
       "id": "KR-KEPCO-04-APT-HIGH-420KWH-HV-OTHER",
       "kind": "normal",
       "origin": "independent-hand-calculation",
-      "ruleVersion": "kr-kepco-2026",
+      "ruleVersion": "kr-kepco-2027q1",
       "sourceRefs": [
         "KEPCO-Residential-HV-Tariff-2023-05-16",
         "MOTIE-Basis-Fund-2.7pct-2025-07-01"
@@ -153,7 +153,7 @@
       "id": "KR-KEPCO-05-LV-OTHER-T1-CAP-200KWH",
       "kind": "boundary",
       "origin": "independent-hand-calculation",
-      "ruleVersion": "kr-kepco-2026",
+      "ruleVersion": "kr-kepco-2027q1",
       "sourceRefs": [
         "KEPCO-Residential-LV-Tariff-2023-05-16"
       ],
@@ -182,7 +182,7 @@
       "id": "KR-KEPCO-06-LV-OTHER-T2-CLIFF-201KWH",
       "kind": "boundary",
       "origin": "independent-hand-calculation",
-      "ruleVersion": "kr-kepco-2026",
+      "ruleVersion": "kr-kepco-2027q1",
       "sourceRefs": [
         "KEPCO-Residential-LV-Tariff-2023-05-16"
       ],
@@ -211,7 +211,7 @@
       "id": "KR-KEPCO-07-LV-OTHER-T2-CAP-400KWH",
       "kind": "boundary",
       "origin": "independent-hand-calculation",
-      "ruleVersion": "kr-kepco-2026",
+      "ruleVersion": "kr-kepco-2027q1",
       "sourceRefs": [
         "KEPCO-Residential-LV-Tariff-2023-05-16"
       ],
@@ -240,7 +240,7 @@
       "id": "KR-KEPCO-08-LV-OTHER-T3-CLIFF-401KWH",
       "kind": "boundary",
       "origin": "independent-hand-calculation",
-      "ruleVersion": "kr-kepco-2026",
+      "ruleVersion": "kr-kepco-2027q1",
       "sourceRefs": [
         "KEPCO-Residential-LV-Tariff-2023-05-16"
       ],
@@ -269,7 +269,7 @@
       "id": "KR-KEPCO-09-LV-SUMMER-T1-CAP-300KWH",
       "kind": "boundary",
       "origin": "independent-hand-calculation",
-      "ruleVersion": "kr-kepco-2026",
+      "ruleVersion": "kr-kepco-2027q1",
       "sourceRefs": [
         "KEPCO-Summer-Expanded-Tiers-Jul-Aug"
       ],
@@ -298,7 +298,7 @@
       "id": "KR-KEPCO-10-LV-SUMMER-T2-CLIFF-301KWH",
       "kind": "boundary",
       "origin": "independent-hand-calculation",
-      "ruleVersion": "kr-kepco-2026",
+      "ruleVersion": "kr-kepco-2027q1",
       "sourceRefs": [
         "KEPCO-Summer-Expanded-Tiers-Jul-Aug"
       ],
@@ -327,7 +327,7 @@
       "id": "KR-KEPCO-11-LV-SUMMER-T2-CAP-450KWH",
       "kind": "boundary",
       "origin": "independent-hand-calculation",
-      "ruleVersion": "kr-kepco-2026",
+      "ruleVersion": "kr-kepco-2027q1",
       "sourceRefs": [
         "KEPCO-Summer-Expanded-Tiers-Jul-Aug"
       ],
@@ -356,7 +356,7 @@
       "id": "KR-KEPCO-12-LV-SUMMER-T3-CLIFF-451KWH",
       "kind": "boundary",
       "origin": "independent-hand-calculation",
-      "ruleVersion": "kr-kepco-2026",
+      "ruleVersion": "kr-kepco-2027q1",
       "sourceRefs": [
         "KEPCO-Summer-Expanded-Tiers-Jul-Aug"
       ],
@@ -385,7 +385,7 @@
       "id": "KR-KEPCO-13-LV-SUMMER-SUPERUSER-1050KWH",
       "kind": "boundary",
       "origin": "independent-hand-calculation",
-      "ruleVersion": "kr-kepco-2026",
+      "ruleVersion": "kr-kepco-2027q1",
       "sourceRefs": [
         "KEPCO-SuperUser-Tariff-1000kWh-736.2"
       ],
@@ -416,7 +416,7 @@
       "id": "KR-KEPCO-14-HV-WINTER-SUPERUSER-1100KWH",
       "kind": "boundary",
       "origin": "independent-hand-calculation",
-      "ruleVersion": "kr-kepco-2026",
+      "ruleVersion": "kr-kepco-2027q1",
       "sourceRefs": [
         "KEPCO-SuperUser-Tariff-HV-601.3"
       ],
@@ -447,7 +447,7 @@
       "id": "KR-KEPCO-15-FUND-RATE-COMPARE-32PCT-VS-27PCT",
       "kind": "normal",
       "origin": "independent-hand-calculation",
-      "ruleVersion": "kr-kepco-2026",
+      "ruleVersion": "kr-kepco-2027q1",
       "sourceRefs": [
         "MOTIE-Basis-Fund-3.2pct-2024-07-01"
       ],
@@ -473,7 +473,7 @@
       "id": "KR-KEPCO-16-ZERO-KWH-MIN-CHARGE-1000KRW",
       "kind": "edge",
       "origin": "independent-hand-calculation",
-      "ruleVersion": "kr-kepco-2026",
+      "ruleVersion": "kr-kepco-2027q1",
       "sourceRefs": [
         "KEPCO-Minimum-Monthly-Charge-1000KRW"
       ],
@@ -504,7 +504,7 @@
       "id": "KR-KEPCO-17-NEGATIVE-FUEL-ADJ-MINUS5",
       "kind": "edge",
       "origin": "independent-hand-calculation",
-      "ruleVersion": "kr-kepco-2026",
+      "ruleVersion": "kr-kepco-2027q1",
       "sourceRefs": [
         "KEPCO-Fuel-Cost-Adjustment-Band-5KRW"
       ],
@@ -531,7 +531,7 @@
       "id": "KR-KEPCO-18-HV-ZERO-KWH-50PCT-BASIC-400KRW",
       "kind": "edge",
       "origin": "independent-hand-calculation",
-      "ruleVersion": "kr-kepco-2026",
+      "ruleVersion": "kr-kepco-2027q1",
       "sourceRefs": [
         "KEPCO-HV-Zero-kWh-50pct-Basic-365KRW"
       ],
@@ -559,6 +559,44 @@
         "High-Voltage 0 kWh bills 50% of Tier-1 basic charge (730 * 50% = 365 KRW), without the Low-Voltage 1,000 KRW minimum floor",
         "Subtotal = 365 KRW; VAT 10% (HALF_UP) = 37 KRW; Fund 2.7% (FLOOR 10 KRW) = floor(9.855/10)*10 = 0 KRW",
         "Pre-floor = 402 KRW -> Final Bill = 400 KRW (saves 720 KRW vs Low-Voltage 0 kWh bill of 1,120 KRW)"
+      ]
+    },
+    {
+      "id": "KR-KEPCO-19-HV-SUMMER-550KWH-EXPANDED",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "kr-kepco-2027q1",
+      "sourceRefs": [
+        "KEPCO-Residential-HV-Summer-Expanded-Tiers-Jul-Aug",
+        "KEPCO-Fuel-Adj-2027Q1-boardNo-2872",
+        "MOTIE-Basis-Fund-2.7pct-2025-07-01"
+      ],
+      "input": {
+        "monthlyKwh": "550",
+        "voltageType": "high",
+        "season": "summer",
+        "climateRateKrw": "9.0",
+        "fuelAdjKrw": "5.0",
+        "fundRateMode": "y2025_27"
+      },
+      "expected": {
+        "topTierCode": "3",
+        "tier1Kwh": "300",
+        "tier2Kwh": "150",
+        "tier3Kwh": "100",
+        "basicChargeKrw": "6060",
+        "usageChargeKrw": "81830",
+        "climateChargeKrw": "4950",
+        "fuelAdjChargeKrw": "2750",
+        "subtotalKrw": "95590",
+        "vatKrw": "9559",
+        "fundKrw": "2580",
+        "finalBillKrw": "107720"
+      },
+      "derivation": [
+        "HV Summer expanded tiers: 300*105.0 (31,500) + 150*174.0 (26,100) + 100*242.3 (24,230) = 81,830 KRW; Tier 3 Basic = 6,060 KRW",
+        "Subtotal = 6,060 + 81,830 + 4,950 + 2,750 = 95,590; VAT 10% (HALF_UP) = 9,559; Fund 2.7% (FLOOR 10) = floor(2,580.93/10)*10 = 2,580",
+        "Pre-floor = 107,729 -> Final Bill = 107,720 KRW"
       ]
     }
   ],

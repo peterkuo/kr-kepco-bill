@@ -14,18 +14,18 @@
   "LAW_META": {
     "region": "KR",
     "jurisdiction": "KR-11",
-    "taxYear": 2026,
+    "taxYear": 2027,
     "effectiveFrom": "2025-07-01",
-    "effectiveTo": "2026-12-31",
-    "reviewDue": "2027-01-01",
+    "effectiveTo": "2027-03-31",
+    "reviewDue": "2027-04-01",
     "authority": "Korea Electric Power Corporation (KEPCO · 한국전력공사) · MOTIE (산업통상자원부)",
     "officialUrl": "https://online.kepco.co.kr/PRM004D00",
-    "checkedAt": "2026-12-30",
+    "checkedAt": "2027-01-01",
     "timeZone": "Asia/Seoul",
     "sources": [
-      "KEPCO Electric Supply Terms Annex 1 Residential Tariff Schedule (online.kepco.co.kr/PRM004D00, effective 2023-05-16 and maintained through 2026): Low-Voltage Basic Charge KRW 910 / 1,600 / 7,300 & Usage KRW 120.0 / 214.6 / 307.3/kWh (Super-User >1,000 kWh Jul-Aug & Dec-Feb: KRW 736.2/kWh; Monthly Minimum Charge KRW 1,000); High-Voltage Basic Charge KRW 730 / 1,260 / 6,060 & Usage KRW 105.0 / 174.0 / 242.3/kWh (Super-User: KRW 601.3/kWh; 0 kWh bills 50% Tier-1 basic charge KRW 365); Summer Jul 1 - Aug 31 expanded tiers (0-300 / 301-450 / >450 kWh)",
-      "KEPCO Climate & Environmental Charge (KRW 9.0/kWh) and Quarterly Fuel Cost Adjustment (2026 Q4 cap +KRW 5.0/kWh, statutory band -5.0 to +5.0 KRW/kWh)",
-      "Electric Utility Act Enforcement Decree & MOTIE Levy Reduction Plan (motie.go.kr / korea.kr): Electric Power Industry Basis Fund reduced from 3.7% to 3.2% (2024-07-01) and to 2.7% (2025-07-01, active in 2026), FLOOR to 10 KRW; Value Added Tax Act 10% VAT HALF_UP to 1 KRW; Final monthly bill FLOOR to 10 KRW"
+      "KEPCO Electric Supply Terms Annex 1 Residential Tariff Schedule (online.kepco.co.kr/PRM004D00, effective 2023-05-16 and maintained through 2027 Q1): Low-Voltage Basic Charge KRW 910 / 1,600 / 7,300 & Usage KRW 120.0 / 214.6 / 307.3/kWh (Super-User >1,000 kWh Jul-Aug & Dec-Feb: KRW 736.2/kWh; Monthly Minimum Charge KRW 1,000); High-Voltage Basic Charge KRW 730 / 1,260 / 6,060 & Usage KRW 105.0 / 174.0 / 242.3/kWh (Super-User: KRW 601.3/kWh; 0 kWh bills 50% Tier-1 basic charge KRW 365 under §67(6)(1)); Summer Jul 1 - Aug 31 expanded tiers (0-300 / 301-450 / >450 kWh)",
+      "KEPCO Climate & Environmental Charge (KRW 9.0/kWh) and Quarterly Fuel Cost Adjustment (2026 Q1-Q4 & 2027 Q1 cap +KRW 5.0/kWh per KEPCO Notice boardNo=2872, statutory band -5.0 to +5.0 KRW/kWh)",
+      "Electric Utility Act Enforcement Decree Art. 36 (law.go.kr): Electric Power Industry Basis Fund reduced from 3.7% to 3.2% (2024-07-01) and to 2.7% (2025-07-01, active in 2026-2027), FLOOR to 10 KRW; Value Added Tax Act 10% VAT HALF_UP to 1 KRW; Final monthly bill FLOOR to 10 KRW"
     ],
     "exclusions": [
       "Models KEPCO Residential Low-Voltage and High-Voltage standard 3-tier progressive tariffs; excludes KBS TV license fee (KRW 2,500/mo), welfare/large-family/multi-child/medical-device discounts, solar net-metering offsets, and TOU pilot tariffs"
@@ -36,9 +36,9 @@
   },
   "ruleSets": [
     {
-      "id": "kr-kepco-2026",
+      "id": "kr-kepco-2027q1",
       "from": "2025-07-01",
-      "toExclusive": "2027-01-01",
+      "toExclusive": "2027-04-01",
       "paramsRef": "kr2026"
     }
   ],

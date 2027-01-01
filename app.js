@@ -907,6 +907,17 @@ if (typeof module !== 'undefined') {
     try {
       if (navigator.share) { await navigator.share({ title, url: u }); return; }
     } catch (e) { if (e && e.name === 'AbortError') return; }
-    try { await navigator.clipboard.writeText(u); } catch { window.prompt('URL', u); }
+    try {
+      await navigator.clipboard.writeText(u);
+    } catch {
+      const box = document.getElementById('copyFallbackBox');
+      const area = document.getElementById('copyFallbackArea');
+      if (box && area) {
+        area.value = u;
+        box.hidden = false;
+        area.focus();
+        area.select();
+      }
+    }
   });
 })();

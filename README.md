@@ -1,9 +1,9 @@
 # 한전(KEPCO) 주택용 전기요금 계산기 (`kr-kepco-bill`)
 
-South Korea KEPCO 2026 Residential Low-Voltage / High-Voltage 3-Tier Progressive Electricity Bill Calculator (`v001 · Beta`, `(A)`-class `data-region="KR"`, `KR-11`, `Asia/Seoul`, `KRW`, UI `[ko, en]`).
+South Korea KEPCO 2026–2027 Q1 Residential Low-Voltage / High-Voltage 3-Tier Progressive Electricity Bill Calculator (`v003 · Beta`, `(A)`-class `data-region="KR"`, `KR-11`, `Asia/Seoul`, `KRW`, UI `[ko, en]`).
 
 ## Features
-- **Low-Voltage (`주택용 저압`) & High-Voltage (`주택용 고압`)** 3-tier progressive tariffs (`2023-05-16` schedule maintained through `2026`) with side-by-side comparison.
+- **Low-Voltage (`주택용 저압`) & High-Voltage (`주택용 고압`)** 3-tier progressive tariffs (`2023-05-16` schedule maintained through `2027 Q1`) with side-by-side comparison.
 - **Summer (Jul 1 – Aug 31) Expanded Tiers** (`0–300` / `301–450` / `>450` kWh) vs **Other / Winter Tiers** (`0–200` / `201–400` / `>400` kWh).
 - **Super-User Surcharge (`>1,000` kWh in Jul–Aug & Dec–Feb)**: `₩736.2/kWh` (LV) / `₩601.3/kWh` (HV).
 - **Climate & Environmental Charge (`₩9.0/kWh`)** + **Fuel Cost Adjustment (`+₩5.0/kWh`, `-5.0` to `+5.0` editable)**.

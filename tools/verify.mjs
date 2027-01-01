@@ -82,11 +82,12 @@ test('KEPCO 2026 Low/High-Voltage 3-tier, Summer expanded tiers, Super-User, 10%
   assert.equal(computeKepcoBill({ monthlyKwh: '400' }).finalBillKrw, 83530);
   assert.equal(computeKepcoBill({ monthlyKwh: '401' }).finalBillKrw, 90310);
 
-  // 3. Summer Jul-Aug expanded tiers: 300/301 and 450/451
+  // 3. Summer Jul-Aug expanded tiers: LV 300/301, 450/451 & HV 550
   assert.equal(computeKepcoBill({ monthlyKwh: '300', season: 'summer' }).finalBillKrw, 46320);
   assert.equal(computeKepcoBill({ monthlyKwh: '301', season: 'summer' }).finalBillKrw, 47360);
   assert.equal(computeKepcoBill({ monthlyKwh: '450', season: 'summer' }).finalBillKrw, 85740);
   assert.equal(computeKepcoBill({ monthlyKwh: '451', season: 'summer' }).finalBillKrw, 92530);
+  assert.equal(computeKepcoBill({ monthlyKwh: '550', voltageType: 'high', season: 'summer' }).finalBillKrw, 107720);
 
   // 4. Super-User >1,000 kWh in Summer (LV 736.2) and Winter (HV 601.3)
   const lvSu = computeKepcoBill({ monthlyKwh: '1050', voltageType: 'low', season: 'summer' });
@@ -152,19 +153,19 @@ test('strict parsing, draft retraction, traceRuleVal in DERIVED_OUTPUT_IDS & def
   assert.match(appCode, /url:\s*baseUrl/);
 });
 
-test('LAW_META statutory metadata & Asia/Seoul 2027-01-01 zero-gap reviewDue', () => {
+test('LAW_META statutory metadata & Asia/Seoul 2027-04-01 zero-gap reviewDue', () => {
   assert.equal(LAW_META.region, 'KR');
   assert.equal(LAW_META.jurisdiction, 'KR-11');
-  assert.equal(LAW_META.taxYear, 2026);
+  assert.equal(LAW_META.taxYear, 2027);
   assert.equal(LAW_META.effectiveFrom, '2025-07-01');
-  assert.equal(LAW_META.effectiveTo, '2026-12-31');
-  assert.equal(LAW_META.reviewDue, '2027-01-01');
+  assert.equal(LAW_META.effectiveTo, '2027-03-31');
+  assert.equal(LAW_META.reviewDue, '2027-04-01');
   assert.equal(LAW_META.timeZone, 'Asia/Seoul');
   assert.equal(LAW_META.officialUrl, 'https://online.kepco.co.kr/PRM004D00');
 
-  // Asia/Seoul is UTC+9: 2026-12-31T14:59:59Z is 23:59:59 KST (not due), 15:00:00Z is 2027-01-01 00:00:00 KST (due)
-  assert.equal(isLawReviewDue(new Date('2026-12-31T14:59:59Z')), false);
-  assert.equal(isLawReviewDue(new Date('2026-12-31T15:00:00Z')), true);
+  // Asia/Seoul is UTC+9: 2027-03-31T14:59:59Z is 23:59:59 KST (not due), 15:00:00Z is 2027-04-01 00:00:00 KST (due)
+  assert.equal(isLawReviewDue(new Date('2027-03-31T14:59:59Z')), false);
+  assert.equal(isLawReviewDue(new Date('2027-03-31T15:00:00Z')), true);
 });
 
 test('one portable file with same version, full license and strict whitelist', () => {
@@ -192,7 +193,7 @@ test('one portable file with same version, full license and strict whitelist', (
   }
   assert.deepEqual(badRefs, [], 'Unexpected external/local href or src in offline.html');
   assert.match(html, /id="moreApps" href="https:\/\/peterkuo\.github\.io\/webApps\/" target="_blank" rel="noopener noreferrer"/);
-  assert.match(html, /id="feedback" href="https:\/\/peterkuo\.github\.io\/webApps\/feedback\/\?app=kr-kepco-bill&amp;lang=ko&amp;v=v001"/);
+  assert.match(html, new RegExp(`id="feedback" href="https://peterkuo\\.github\\.io/webApps/feedback/\\?app=kr-kepco-bill&amp;lang=ko&amp;v=${release}"`));
   const indexHtml = read('index.html');
   assert.match(indexHtml, /<dialog\b[^>]*aria-labelledby="guide"[\s\S]*?id="moreApps"[\s\S]*?<\/dialog>/);
   assert.doesNotMatch(indexHtml.replace(/<dialog\b[\s\S]*?<\/dialog>/, ''), /id="moreApps"|https:\/\/peterkuo\.github\.io\/webApps\//);
